@@ -1,0 +1,35 @@
+name: Mentine Supabase activ
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"   # la fiecare 3 zile
+  workflow_dispatch:          # buton pentru test manual
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        env:
+          KEY: ${{ secrets.MAVRU_KEY }}
+        run: |
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            "https://rmecqitgsaqaalbxxtmi.supabase.co/rest/v1/rpc/lista_vite" \
+            -H "apikey: sb_publishable_P64Qg83BFBqllh0jaLaGgg_VgCjbFvt" \
+            -H "Content-Type: application/json" \
+            -d "{\"k\":\"$KEY\"}")
+          echo "Raspuns Supabase: $code"
+          test "$code" = "200"
+
+      - uses: actions/checkout@v4
+
+      - name: O modificare pe luna, ca GitHub sa nu opreasca workflow-ul
+        run: |
+          date -u +%Y-%m > .keepalive
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add .keepalive
+          git diff --cached --quiet || (git commit -m "keepalive $(date -u +%Y-%m)" && git push)
