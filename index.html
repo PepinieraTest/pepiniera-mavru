@@ -41,8 +41,12 @@ main{padding:14px max(4vw,16px) 48px;display:grid;grid-template-columns:repeat(a
 .soi.ns{color:var(--mute)}
 .dots{display:flex;gap:0}
 .dot{width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
-.dot i{width:24px;height:24px;border-radius:50%;border:2px solid var(--c);background:transparent;transition:transform .12s}
-.dot[aria-pressed=true] i{background:var(--c);transform:scale(1.12);box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--c)}
+.dot i{border-color:var(--b,var(--c)) !important;width:24px;height:24px;border-radius:50%;border:2px solid var(--c);background:transparent;transition:transform .12s}
+.dot[aria-pressed=true] i{background:var(--c);transform:scale(1.12);box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--b,var(--c))}
+.dot[data-c="Negru"]{--b:#55525c}.dot[data-c="Negru"] i{border-width:2.5px}
+@media (prefers-color-scheme:dark){.dot[data-c="Negru"]{--b:#c9c5d3}}
+:root[data-theme=dark] .dot[data-c="Negru"]{--b:#c9c5d3}
+:root[data-theme=light] .dot[data-c="Negru"]{--b:#55525c}
 .legend{display:flex;justify-content:flex-end;gap:0;padding:4px 8px 2px;font-size:11px;color:var(--mute)}
 .legend span{width:36px;text-align:center}
 .foot{display:flex;gap:8px;padding:8px 12px 12px;border-top:1px solid var(--line)}
