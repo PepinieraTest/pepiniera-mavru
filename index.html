@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lista Viță de Vie MAVRU</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2f5a1e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vița MAVRU">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f6f8f2;--card:#fff;--ink:#1d2a14;--mute:#6b7a60;--line:#e2e8da;--vine:#2f5a1e;--vine2:#e4efd9}
+@media (prefers-color-scheme:dark){:root{--bg:#141a10;--card:#1d2617;--ink:#e9f0e0;--mute:#9aab8c;--line:#2c3824;--vine2:#26361b}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.top{background:var(--vine);color:#fff;padding:calc(18px + env(safe-area-inset-top)) max(4vw,16px) 16px}
+.top h1{margin:0;font-size:clamp(24px,6vw,36px);line-height:1.05;font-weight:800}
+.top p{margin:6px 0 0;opacity:.85;font-size:14px}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sum span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 10px 4px 6px;font-size:14px;font-weight:600}
+.sum i{width:16px;height:16px;border-radius:50%;display:inline-block;border:1.5px solid rgba(255,255,255,.6)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;padding:10px max(4vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs button{flex:1;padding:0 6px;max-width:220px;height:48px;border-radius:24px;border:1.5px solid var(--vine);background:none;font-weight:800;font-size:17px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--vine);color:#fff}
+.note{margin:0;padding:10px max(4vw,16px) 0;font-size:14px;color:var(--mute)}
+#status{padding:4px max(4vw,16px) 0;font-size:14px;color:#b5462f;min-height:4px}
+main{padding:14px max(4vw,16px) 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px;max-width:1240px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card h2{margin:0;padding:12px 14px;font-size:18px;font-weight:800;background:var(--vine2)}
+.card h2 small{font-weight:600;color:var(--mute);font-size:13px;margin-left:6px}
+.row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:6px;padding:4px 8px 4px 10px;border-top:1px solid var(--line)}
+.nr{color:var(--mute);font-weight:800;font-size:14px;text-align:right}
+.soi{border:0;background:none;padding:8px 4px;border-radius:6px;width:100%;font-size:16px}
+.soi:focus{outline:2px solid var(--vine);background:var(--bg)}
+.soi::placeholder{color:var(--mute);font-style:italic}
+.soi.ns{color:var(--mute)}
+.dots{display:flex;gap:0}
+.dot{width:36px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dot i{width:24px;height:24px;border-radius:50%;border:2px solid var(--c);background:transparent;transition:transform .12s}
+.dot[aria-pressed=true] i{background:var(--c);transform:scale(1.12);box-shadow:0 0 0 3px var(--card),0 0 0 4.5px var(--c)}
+.legend{display:flex;justify-content:flex-end;gap:0;padding:4px 8px 2px;font-size:11px;color:var(--mute)}
+.legend span{width:36px;text-align:center}
+.foot{display:flex;gap:8px;padding:8px 12px 12px;border-top:1px solid var(--line)}
+.foot button{height:42px;padding:0 14px;border-radius:21px;border:1.5px solid var(--line);background:none;font-weight:600;cursor:pointer;font-size:14px}
+.foot .add{border-color:var(--vine)}
+.titlu{border:0;background:none;font:inherit;font-weight:800;font-size:17px;width:100%;padding:4px 6px;border-radius:6px;border-bottom:1.5px dashed var(--mute)}
+.titlu:focus{outline:2px solid var(--vine);background:var(--bg)}
+.titlu::placeholder{color:var(--mute);font-weight:600}
+.newlist{min-height:120px;border:2px dashed var(--vine);border-radius:14px;background:none;font-weight:800;font-size:16px;cursor:pointer;color:inherit}
+.empty{padding:40px 16px;color:var(--mute);text-align:center}
+@media(max-width:400px){.dot{width:30px}.legend span{width:30px}.dot i{width:21px;height:21px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Lista Viță de Vie MAVRU</h1>
+  <p>Apasă pe o bobiță ca să alegi culoarea. Apasă din nou ca s-o ștergi.</p>
+  <div class="sum" id="sum"></div>
+</header>
+<nav class="tabs"><button id="t-solar" aria-pressed="true">Solar</button><button id="t-afara" aria-pressed="false">Afară</button><button id="t-nou" aria-pressed="false">Nelistate</button></nav>
+<p class="note">Numărul 1 începe mereu de la aplecătoare.</p>
+<div id="status"></div>
+<main id="list"><div class="empty">Se încarcă lista…</div></main>
+
+<script>
+{
+// ===== CONFIGURARE: pune aici datele din Supabase (Project Settings > API) =====
+const SUPABASE_URL = "https://rmecqitgsaqaalbxxtmi.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_P64Qg83BFBqllh0jaLaGgg_VgCjbFvt";
+// =============================================================================
+
+const COL=[["Alb","#d8d27a"],["Roșu","#c0392b"],["Roz","#e07aa0"],["Vio","#7b4ca0"],["Negru","#26232b"]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+let locuri=[],tab="solar",loaded=false,busy=0;
+
+// cheia vine din link (#k=...) si se pastreaza pe telefon
+let KEY="";
+try{const m=location.hash.match(/k=([a-f0-9]{20,})/i);if(m){KEY=m[1];localStorage.setItem("mavru_k",KEY)}else KEY=localStorage.getItem("mavru_k")||""}catch(e){}
+try{tab=localStorage.getItem("mavru_tab")||"solar"}catch(e){}
+
+async function rpc(fn,args){
+  const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`,{method:"POST",
+    headers:Object.assign({"apikey":SUPABASE_ANON_KEY,"Content-Type":"application/json"},SUPABASE_ANON_KEY.startsWith("eyJ")?{"Authorization":"Bearer "+SUPABASE_ANON_KEY}:{}),
+    body:JSON.stringify({k:KEY,...args})});
+  if(!r.ok){const t=await r.text();throw new Error(t.includes("acces interzis")?"cheie":"retea")}
+  const t=await r.text();return t?JSON.parse(t):null;
+}
+
+const TABS={solar:"t-solar",afara:"t-afara",nelistate:"t-nou"};
+function setTab(t){if(!TABS[t])t="solar";tab=t;for(const k in TABS)$(TABS[k]).setAttribute("aria-pressed",k===t);try{localStorage.setItem("mavru_tab",t)}catch(e){}render()}
+for(const k in TABS)$(TABS[k]).onclick=()=>setTab(k);
+
+function summary(){
+  const cnt={};let none=0;
+  for(const l of locuri)for(const v of l.vite){if(!v.soi&&!v.culoare)continue;if(v.culoare)cnt[v.culoare]=(cnt[v.culoare]||0)+1;else none++}
+  $("sum").innerHTML=COL.map(([n,c])=>`<span><i style="background:${c}"></i>${n} ${cnt[n]||0}</span>`).join("")+`<span>Fără culoare ${none}</span>`;
+}
+function render(){
+  summary();
+  const list=locuri.filter(l=>l.sectiune===tab).sort((a,b)=>a.ordine-b.ordine);
+  const nl=tab==="nelistate"&&loaded?`<button class="newlist">+ Listă nouă</button>`:"";
+  if(!list.length){$("list").innerHTML=nl||`<div class="empty">${loaded?"Nu e nimic aici.":"Se încarcă lista…"}</div>`;return}
+  $("list").innerHTML=list.map(l=>`<section class="card" data-loc="${l.id}">
+    <h2>${l.sectiune==="nelistate"?`<input class="titlu" data-loc="${l.id}" value="${esc(l.nume)}" placeholder="Unde ai plantat? (scrie aici)" aria-label="Numele listei">`:esc(l.nume)}<small>${l.vite.length} locuri</small></h2>
+    <div class="legend">${COL.map(([n])=>`<span>${n}</span>`).join("")}</div>
+    ${l.vite.map(v=>`<div class="row"><span class="nr">${v.nr}</span>
+      <input class="soi${/^nu știu/i.test(v.soi||"")?" ns":""}" data-id="${v.id}" value="${esc(v.soi)}" placeholder="gol" aria-label="Soi ${v.nr}">
+      <span class="dots">${COL.map(([n,c])=>`<button class="dot" data-id="${v.id}" data-c="${n}" style="--c:${c}" aria-label="${n}" aria-pressed="${v.culoare===n}"><i></i></button>`).join("")}</span></div>`).join("")}
+    <div class="foot"><button class="add">+ Adaugă viță</button>${l.vite.length?`<button class="del">Șterge ultima</button>`:l.sectiune==="nelistate"?`<button class="dellist">Șterge lista</button>`:""}</div>
+  </section>`).join("")+nl;
+}
+const findVita=id=>{for(const l of locuri)for(const v of l.vite)if(v.id==id)return v};
+
+async function load(){
+  const ae=document.activeElement;if(busy||ae?.classList?.contains("soi")||ae?.classList?.contains("titlu"))return;
+  try{
+    const data=await rpc("lista_vite",{});
+    if(busy)return;
+    locuri=data;loaded=true;$("status").textContent="";render();
+  }catch(e){
+    loaded=true;
+    $("status").textContent=e.message==="cheie"?"Linkul nu e bun. Cere-i lui Mario linkul corect.":"Nu se poate conecta. Verifică internetul.";
+    if(!locuri.length)render();
+  }
+}
+async function act(fn,args,optimistic){
+  busy++;optimistic&&optimistic();render();
+  try{await rpc(fn,args);$("status").textContent=""}
+  catch(e){$("status").textContent="Nu s-a salvat. Încearcă din nou."}
+  finally{busy--;load()}
+}
+
+$("list").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  if(b.classList.contains("dot")){
+    const v=findVita(b.dataset.id);if(!v)return;const nou=v.culoare===b.dataset.c?"":b.dataset.c;
+    act("seteaza_culoare",{vita:+b.dataset.id,c:nou},()=>{v.culoare=nou||null});return;
+  }
+  if(b.classList.contains("newlist")){act("adauga_loc",{});return}
+  const loc=+b.closest(".card").dataset.loc;
+  if(b.classList.contains("dellist")){
+    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Sigur? Apasă iar";return}
+    act("sterge_loc",{loc},()=>{locuri=locuri.filter(x=>x.id!==loc)});return;
+  }
+  if(b.classList.contains("add"))act("adauga_vita",{loc});
+  else if(b.classList.contains("del")){
+    if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Sigur? Apasă iar";setTimeout(()=>{b.dataset.ok="";b.textContent="Șterge ultima"},4000);return}
+    act("sterge_ultima",{loc});
+  }
+});
+$("list").addEventListener("change",e=>{
+  const ti=e.target.closest(".titlu");
+  if(ti){const l=locuri.find(x=>x.id==ti.dataset.loc);const n=ti.value.trim();if(!l||l.nume===n)return;l.nume=n;act("redenumeste_loc",{loc:+ti.dataset.loc,n});return}
+  const inp=e.target.closest(".soi");if(!inp)return;const v=findVita(inp.dataset.id);const s=inp.value.trim();
+  if(!v||v.soi===s)return;v.soi=s;act("seteaza_soi",{vita:+inp.dataset.id,s});
+});
+$("list").addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.target.classList.contains("soi")||e.target.classList.contains("titlu")))e.target.blur()});
+
+if(!KEY){$("status").textContent="Lipsește cheia din link. Deschide linkul primit de la Mario.";loaded=true;render()}
+else{setTab(tab);load();setInterval(()=>{if(!document.hidden)load()},5000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()})}
+}
+</script>
+</body>
+</html>
